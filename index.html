@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Royal Palace – VIP Lounge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#d4af37; --gold-light:#f3e2a0; --gold-dark:#8f6b1c;
+  --ink:#0a0606; --panel:#140d0d; --wine:#3a0a12; --text:#c9b27a;
+  --serif:'Playfair Display',Georgia,'Times New Roman',serif;
+  --sans:'Noto Sans KR','Malgun Gothic',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans); color:var(--text); background:var(--ink);
+  display:flex; justify-content:center; padding:40px 16px 60px; position:relative; overflow-x:hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, var(--wine) 0%, transparent 60%),
+    radial-gradient(ellipse at 30% 20%, #2a2312 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 55%, #221a0d 0%, transparent 50%),
+    var(--ink);
+}
+/* 대리석 느낌의 결 */
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(212,175,55,.06) 47px 48px, transparent 49px 110px),
+    repeating-linear-gradient(65deg, transparent 0 80px, rgba(212,175,55,.045) 81px 82px, transparent 83px 170px);
+}
+/* 아치 */
+.arch{
+  position:fixed; left:50%; top:0; bottom:0; width:min(1160px,92vw); transform:translateX(-50%);
+  border:1px solid rgba(212,175,55,.55); border-bottom:0; border-radius:50% 50% 0 0 / 22% 22% 0 0;
+  pointer-events:none;
+}
+.arch::after{content:"";position:absolute;inset:18px;border:1px solid rgba(212,175,55,.25);border-bottom:0;border-radius:inherit}
+/* 카드 무늬 장식 */
+.suit{position:fixed;font-size:90px;line-height:1;opacity:.12;pointer-events:none;color:var(--gold)}
+.s1{left:6%;top:16%} .s2{right:7%;top:20%;color:#8c1a2b;opacity:.35}
+.s3{left:14%;bottom:12%;color:#8c1a2b;opacity:.3} .s4{right:8%;bottom:14%}
+
+main{position:relative;width:min(470px,100%);text-align:center;z-index:1}
+.crown{width:64px;height:auto;filter:drop-shadow(0 0 12px rgba(212,175,55,.5));margin-bottom:6px}
+h1{font-family:var(--serif);font-weight:900;line-height:1;letter-spacing:.14em;
+  background:linear-gradient(180deg,var(--gold-light),var(--gold) 55%,var(--gold-dark));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.8))}
+h1 .r{display:block;font-size:clamp(52px,12vw,92px)}
+h1 .p{display:block;font-size:clamp(34px,8vw,60px);letter-spacing:.38em;margin-top:6px;margin-right:-.38em}
+.sub{display:flex;align-items:center;gap:12px;justify-content:center;margin:22px 0 28px;
+  font-family:var(--serif);letter-spacing:.4em;font-size:13px;color:var(--text)}
+.sub::before,.sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dark))}
+.sub::after{transform:scaleX(-1)}
+.sub i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg);display:inline-block}
+
+.card{position:relative;background:rgba(20,13,13,.94);border:1px solid rgba(212,175,55,.6);padding:38px 34px 34px;
+  box-shadow:0 0 60px rgba(0,0,0,.7)}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,55,.3);pointer-events:none}
+.card h2{font-family:var(--serif);font-size:20px;letter-spacing:.3em;color:var(--gold-light);margin-bottom:10px}
+.card p.welcome{font-size:14px;margin-bottom:28px;color:#b69a62}
+label{display:block;text-align:left;font-size:13px;letter-spacing:.25em;margin-bottom:8px;color:var(--text)}
+.field{position:relative;margin-bottom:22px}
+input{width:100%;height:56px;background:#050303;border:1px solid rgba(212,175,55,.45);color:var(--gold-light);
+  font:500 17px var(--sans);padding:0 18px;outline:none;transition:border-color .2s, box-shadow .2s}
+input::placeholder{color:#6d5d3c}
+input:focus-visible{border-color:var(--gold-light);box-shadow:0 0 0 2px rgba(243,226,160,.25)}
+.eye{position:absolute;right:6px;top:0;height:56px;width:48px;background:none;border:0;color:var(--gold);cursor:pointer}
+.eye:focus-visible{outline:2px solid var(--gold-light)}
+.eye svg{width:22px;height:22px}
+.btn{width:100%;height:56px;cursor:pointer;font:900 17px var(--serif);letter-spacing:.4em;text-indent:.4em;
+  transition:transform .15s, filter .2s}
+.btn:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.btn:active{transform:translateY(1px)}
+.primary{border:1px solid var(--gold-light);color:#1a1205;
+  background:linear-gradient(110deg,#a98524,var(--gold) 30%,var(--gold-light) 55%,var(--gold) 75%,var(--gold-dark));
+  box-shadow:0 0 22px rgba(212,175,55,.35)}
+.primary:hover{filter:brightness(1.1)}
+.ghost{background:transparent;color:var(--gold-light);border:1px solid rgba(212,175,55,.6)}
+.ghost:hover{background:rgba(212,175,55,.1)}
+.divider{display:flex;align-items:center;gap:14px;margin:26px 0}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:rgba(212,175,55,.3)}
+.divider i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+.msg{min-height:20px;margin-top:14px;font-size:14px;color:#e07a7a}
+.msg.ok{color:#9ad49a}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:no-preference){
+  main{animation:rise .8s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="arch" aria-hidden="true"></div>
+<span class="suit s1" aria-hidden="true">♠</span><span class="suit s2" aria-hidden="true">♥</span>
+<span class="suit s3" aria-hidden="true">♦</span><span class="suit s4" aria-hidden="true">♣</span>
+
+<main>
+  <svg class="crown" viewBox="0 0 64 40" aria-hidden="true">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e2a0"/><stop offset="1" stop-color="#a98524"/></linearGradient></defs>
+    <path d="M4 34 L2 10 L16 22 L32 4 L48 22 L62 10 L60 34 Z" fill="url(#g)"/>
+    <rect x="4" y="34" width="56" height="5" fill="url(#g)"/>
+    <circle cx="2" cy="9" r="2.4" fill="#b3202f"/><circle cx="32" cy="3" r="2.4" fill="#b3202f"/><circle cx="62" cy="9" r="2.4" fill="#b3202f"/>
+  </svg>
+  <h1><span class="r">ROYAL</span><span class="p">PALACE</span></h1>
+  <div class="sub"><i></i>VIP LOUNGE<i></i></div>
+
+  <section class="card">
+    <!-- 로그인 -->
+    <form id="loginForm" novalidate>
+      <h2>MEMBER LOGIN</h2>
+      <p class="welcome">회원 전용 라운지에 오신 것을 환영합니다</p>
+      <div class="field">
+        <label for="lid">ID</label>
+        <input id="lid" autocomplete="username" placeholder="아이디">
+      </div>
+      <div class="field">
+        <label for="lpw">PASSWORD</label>
+        <input id="lpw" type="password" autocomplete="current-password" placeholder="비밀번호">
+        <button class="eye" type="button" data-target="lpw" aria-label="비밀번호 보기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <button class="btn primary" type="submit">LOGIN</button>
+      <div class="divider"><i></i></div>
+      <button class="btn ghost" type="button" id="toSignup">CREATE ACCOUNT</button>
+      <p class="msg" id="loginMsg" role="status"></p>
+    </form>
+
+    <!-- 회원가입 -->
+    <form id="signupForm" novalidate hidden>
+      <h2>CREATE ACCOUNT</h2>
+      <p class="welcome">새 회원 등록</p>
+      <div class="field">
+        <label for="sid">ID</label>
+        <input id="sid" autocomplete="username" placeholder="아이디 (4자 이상)">
+      </div>
+      <div class="field">
+        <label for="spw">PASSWORD</label>
+        <input id="spw" type="password" autocomplete="new-password" placeholder="비밀번호 (6자 이상)">
+        <button class="eye" type="button" data-target="spw" aria-label="비밀번호 보기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+      <div class="field">
+        <label for="spw2">CONFIRM</label>
+        <input id="spw2" type="password" autocomplete="new-password" placeholder="비밀번호 확인">
+      </div>
+      <button class="btn primary" type="submit">JOIN</button>
+      <div class="divider"><i></i></div>
+      <button class="btn ghost" type="button" id="toLogin">BACK TO LOGIN</button>
+      <p class="msg" id="signupMsg" role="status"></p>
+    </form>
+  </section>
+</main>
+
+<script>
+/*
+  ⚠ 데모용입니다: 계정이 이 브라우저(localStorage)에만 저장돼요.
+  친구들과 함께 하려면 Firebase / Supabase 같은 서버로 교체해야 합니다.
+  → 아래 getUsers / saveUsers / onLoginSuccess 부분만 바꾸면 됩니다.
+*/
+const $ = id => document.getElementById(id);
+const getUsers = () => { try { return JSON.parse(localStorage.getItem('rp_users') || '{}'); } catch { return {}; } };
+const saveUsers = u => { try { localStorage.setItem('rp_users', JSON.stringify(u)); } catch {} };
+const onLoginSuccess = id => { location.href = 'lobby.html?user=' + encodeURIComponent(id); }; // 다음 화면 연결 지점
+
+async function hash(t){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+function say(el, text, ok){ el.textContent = text; el.classList.toggle('ok', !!ok); }
+
+document.querySelectorAll('.eye').forEach(b => b.addEventListener('click', () => {
+  const i = $(b.dataset.target);
+  i.type = i.type === 'password' ? 'text' : 'password';
+}));
+
+function show(which){
+  $('loginForm').hidden = which !== 'login';
+  $('signupForm').hidden = which !== 'signup';
+}
+$('toSignup').onclick = () => show('signup');
+$('toLogin').onclick = () => show('login');
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('lid').value.trim(), pw = $('lpw').value;
+  if (!id || !pw) return say($('loginMsg'), '아이디와 비밀번호를 입력해 주세요.');
+  const users = getUsers();
+  if (users[id] && users[id] === await hash(pw)) {
+    say($('loginMsg'), '환영합니다, ' + id + '님!', true);
+    setTimeout(() => onLoginSuccess(id), 600);
+  } else say($('loginMsg'), '아이디 또는 비밀번호가 맞지 않아요.');
+});
+
+$('signupForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const id = $('sid').value.trim(), pw = $('spw').value, pw2 = $('spw2').value;
+  const m = $('signupMsg'), users = getUsers();
+  if (id.length < 4) return say(m, '아이디는 4자 이상이어야 해요.');
+  if (pw.length < 6) return say(m, '비밀번호는 6자 이상이어야 해요.');
+  if (pw !== pw2) return say(m, '비밀번호가 서로 달라요.');
+  if (users[id]) return say(m, '이미 사용 중인 아이디예요.');
+  users[id] = await hash(pw); saveUsers(users);
+  say(m, '가입 완료! 로그인해 주세요.', true);
+  setTimeout(() => { show('login'); $('lid').value = id; $('lpw').focus(); say(m, ''); }, 900);
+});
+</script>
+</body>
+</html>
